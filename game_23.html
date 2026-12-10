@@ -1,0 +1,19 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بازی 23: وراثت</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#eef7ff,#fff4fa);color:#253047;padding:18px}
+main{max-width:720px;margin:20px auto;background:white;border-radius:22px;padding:24px;box-shadow:0 8px 28px #22334418}
+h1{font-size:24px;color:#314d8c}.meta{color:#64748b}.progress{height:9px;background:#e8edf5;border-radius:9px;overflow:hidden;margin:18px 0}#bar{height:100%;width:0;background:#5a83d7}
+#question{font-size:20px;line-height:1.9;margin:22px 0}button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 16px;margin:6px 0;width:100%;background:#edf2ff;color:#263b70;text-align:right}
+button:hover{background:#dce7ff}button:disabled{cursor:default;opacity:.8}#next{background:#315da8;color:white;text-align:center;margin-top:16px}#feedback{padding:12px;border-radius:12px;line-height:1.8;margin-top:12px;display:none}.small{font-size:13px;color:#64748b}
+</style></head><body><main>
+<p class="meta">بازی‌دان | پایه 12 | زیست‌شناسی</p><h1>بازی 23: وراثت</h1>
+<p>به پرسش‌ها پاسخ بده و در پایان امتیازت را ببین.</p><div class="progress"><div id="bar"></div></div>
+<div class="small" id="counter"></div><div id="question"></div><div id="options"></div><div id="feedback"></div><button id="next" style="display:none">پرسش بعدی</button><div id="result" style="display:none;text-align:center"></div>
+<p class="small">تهیه‌شده برای پروژه آموزشی «بازی‌دان؛ ۳۰ تجربه تعاملی برای یادگیری بهتر»</p>
+</main><script>
+const data=[{"q": "واحدهای وراثتی چه نام دارند؟", "a": "ژن", "opts": ["ژن", "بافت", "اندام"], "why": "ژن بخشی از DNA است که اطلاعات وراثتی را حمل می‌کند."}, {"q": "DNA بیشتر در کدام ساختار سلول‌های یوکاریوتی قرار دارد؟", "a": "هسته", "opts": ["هسته", "دیواره سلول", "واکوئل"], "why": "بخش عمده DNA در هسته قرار دارد."}, {"q": "صورت‌های متفاوت یک ژن چه نام دارند؟", "a": "دگره (الل)", "opts": ["دگره (الل)", "بافت", "کروموزوم جنسی"], "why": "الل‌ها شکل‌های متفاوت یک ژن هستند."}];let i=0,score=0,locked=false;
+function show(){locked=false;document.getElementById('feedback').style.display='none';document.getElementById('next').style.display='none';document.getElementById('counter').textContent=`پرسش ${i+1} از ${data.length}`;document.getElementById('bar').style.width=(i/data.length*100)+'%';document.getElementById('question').textContent=data[i].q;let box=document.getElementById('options');box.innerHTML='';data[i].opts.forEach(opt=>{let b=document.createElement('button');b.textContent=opt;b.onclick=()=>answer(opt,b);box.appendChild(b)})}
+function answer(opt,btn){if(locked)return;locked=true;let ok=opt===data[i].a;if(ok)score++;document.querySelectorAll('#options button').forEach(b=>{b.disabled=true;if(b.textContent===data[i].a)b.style.background='#d9f7e8'});let f=document.getElementById('feedback');f.style.display='block';f.style.background=ok?'#e8f8ef':'#fff0e9';f.textContent=(ok?'آفرین! پاسخ درست است. ':'این بار پاسخ درست نبود. پاسخ صحیح: '+data[i].a+'؛ ')+data[i].why;let n=document.getElementById('next');n.style.display='block';n.textContent=i===data.length-1?'نمایش نتیجه':'پرسش بعدی'}
+document.getElementById('next').onclick=()=>{i++;if(i<data.length)show();else{document.getElementById('bar').style.width='100%';document.getElementById('counter').textContent='پایان بازی';document.getElementById('question').style.display='none';document.getElementById('options').style.display='none';document.getElementById('feedback').style.display='none';document.getElementById('next').style.display='none';let r=document.getElementById('result');r.style.display='block';r.innerHTML=`<h2>آفرین! بازی تمام شد 🌟</h2><p>امتیاز شما: <b>${score} از ${data.length}</b></p><button onclick="location.reload()">شروع دوباره</button>`}};
+show();
+</script></body></html>
